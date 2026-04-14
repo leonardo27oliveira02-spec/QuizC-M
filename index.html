@@ -3,60 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diagnóstico Hoteleiro | C&M UpStay</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Diagnóstico Hoteleiro | C&M Parques & Resorts</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-  /* =============================================
-     ⚙️ CONFIGURAÇÃO SUPABASE — PREENCHA ABAIXO
-     ============================================= */
-  /* Ver seção CONFIG no <script> no final do arquivo */
 
   :root {
-    --teal:        #1B7A8A;
-    --teal-dark:   #0D4F5C;
-    --teal-light:  #2A9BAD;
-    --teal-glow:   rgba(27,122,138,0.25);
-    --yellow:      #E8C93A;
-    --yellow-dark: #C4A820;
-    --navy:        #0A1A2E;
-    --navy-mid:    #0F2540;
-    --card:        #132035;
-    --card-border: rgba(27,122,138,0.3);
-    --text:        #EEF4F6;
-    --muted:       rgba(238,244,246,0.5);
-    --success:     #4DB87A;
-    --warning:     #E8C93A;
-    --danger:      #E06B6B;
+    --cream:        #F5F0E1;
+    --navy:         #1D4E55;
+    --navy-dark:    #163B41;
+    --navy-mid:     #1A4349;
+    --green:        #AECC3A;
+    --green-dark:   #8FAF1E;
+    --teal:         #2AAFB8;
+    --teal-dark:    #1E8F97;
+    --orange:       #F0911F;
+    --orange-dark:  #D07A10;
+    --card:         #1A4349;
+    --card-border:  rgba(42,175,184,0.25);
+    --text:         #F5F0E1;
+    --text-dark:    #1D4E55;
+    --muted:        rgba(245,240,225,0.55);
+    --success:      #AECC3A;
+    --warning:      #F0911F;
+    --danger:       #E06B6B;
+    --navy-glow:    rgba(42,175,184,0.2);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Open Sans', sans-serif;
     background: var(--navy);
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
   }
 
-  /* Atmospheric background */
+  /* Fundo atmosférico com sobreposição sobre imagem de resort */
   body::before {
     content: '';
     position: fixed; inset: 0;
     background:
-      radial-gradient(ellipse 100% 70% at 0% 0%, rgba(27,122,138,0.15) 0%, transparent 55%),
-      radial-gradient(ellipse 80% 60% at 100% 100%, rgba(13,79,92,0.2) 0%, transparent 50%),
-      radial-gradient(ellipse 50% 50% at 50% 50%, rgba(10,26,46,0) 0%, var(--navy) 100%);
+      radial-gradient(ellipse 100% 70% at 0% 0%, rgba(29,78,85,0.92) 0%, rgba(29,78,85,0.75) 55%),
+      radial-gradient(ellipse 80% 60% at 100% 100%, rgba(22,59,65,0.95) 0%, transparent 60%);
     pointer-events: none; z-index: 0;
   }
 
-  /* Subtle dot grid */
+  /* Imagem de fundo resort */
+  body {
+    background-image: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1600&q=80&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  /* Grid de pontos sutil */
   body::after {
     content: '';
     position: fixed; inset: 0;
-    background-image: radial-gradient(rgba(27,122,138,0.15) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(42,175,184,0.12) 1px, transparent 1px);
     background-size: 32px 32px;
     pointer-events: none; z-index: 0;
   }
@@ -68,52 +74,64 @@
     padding: 40px 20px 80px;
   }
 
-  /* =========== LOGO BADGE =========== */
+  /* =========== LOGO =========== */
   .logo-area {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     margin-bottom: 36px;
     animation: fadeDown 0.7s ease both;
   }
 
   .logo-badge {
     display: inline-flex;
-    align-items: center;
-    gap: 0;
-    border-radius: 10px;
+    align-items: stretch;
+    gap: 3px;
+    border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 0 32px rgba(27,122,138,0.4), 0 4px 16px rgba(0,0,0,0.4);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.45);
+    margin-bottom: 8px;
   }
 
   .logo-c {
-    background: var(--yellow);
-    color: var(--navy);
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    font-weight: 600;
+    background: var(--orange);
+    color: var(--navy-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    padding: 10px 14px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .logo-amp {
+    background: var(--green);
+    color: var(--navy-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
     padding: 10px 14px;
     line-height: 1;
   }
 
-  .logo-am {
-    background: var(--teal-dark);
-    color: #fff;
-    font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    font-weight: 600;
+  .logo-m {
+    background: var(--teal);
+    color: var(--navy-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
     padding: 10px 14px;
     line-height: 1;
   }
 
-  .logo-upstay {
-    background: var(--navy-mid);
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 500;
-    padding: 10px 16px;
-    letter-spacing: 0.12em;
+  .logo-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    border-left: 1px solid rgba(255,255,255,0.08);
+    color: var(--cream);
+    opacity: 0.85;
   }
 
   /* =========== HEADER =========== */
@@ -130,30 +148,32 @@
     font-size: 11px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--teal-light);
+    color: var(--teal);
     margin-bottom: 16px;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .eyebrow::before, .eyebrow::after {
     content: '';
     width: 24px; height: 1px;
-    background: var(--teal-light);
-    opacity: 0.5;
+    background: var(--teal);
+    opacity: 0.6;
   }
 
   h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(30px, 5.5vw, 46px);
-    font-weight: 400;
-    line-height: 1.2;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(28px, 5.5vw, 44px);
+    font-weight: 800;
+    line-height: 1.15;
     margin-bottom: 14px;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    color: var(--cream);
   }
 
   h1 em {
     font-style: italic;
-    color: var(--yellow);
+    color: var(--orange);
+    font-weight: 800;
   }
 
   .subtitle {
@@ -181,39 +201,43 @@
   }
 
   .feat {
-    background: var(--card);
+    background: rgba(22,59,65,0.85);
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 20px 14px;
     text-align: center;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, transform 0.2s;
+    backdrop-filter: blur(6px);
   }
 
-  .feat:hover { border-color: var(--teal); }
+  .feat:hover { border-color: var(--teal); transform: translateY(-3px); }
 
   .feat-icon { font-size: 26px; margin-bottom: 10px; display: block; }
   .feat-text { font-size: 12px; color: var(--muted); line-height: 1.5; }
 
-  /* =========== LEAD FORM (Antes) =========== */
+  /* =========== FORM CARD =========== */
   .form-card {
-    background: var(--card);
+    background: rgba(22,59,65,0.9);
     border: 1px solid var(--card-border);
     border-radius: 16px;
     padding: 36px 32px;
     position: relative;
     overflow: hidden;
+    backdrop-filter: blur(8px);
   }
 
   .form-card::before {
     content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, var(--teal-dark), var(--teal-light), var(--yellow));
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--green), var(--teal));
   }
 
   .form-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 22px;
+    font-weight: 700;
     margin-bottom: 6px;
+    color: var(--cream);
   }
 
   .form-desc {
@@ -235,21 +259,22 @@
   .field-wrap label {
     display: block;
     font-size: 11px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--teal-light);
+    color: var(--teal);
     margin-bottom: 7px;
-    font-weight: 500;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
   }
 
   .field-wrap input, .field-wrap select {
     width: 100%;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
     border-radius: 8px;
     padding: 13px 16px;
     color: var(--text);
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Open Sans', sans-serif;
     font-size: 15px;
     transition: border-color 0.2s, box-shadow 0.2s;
     outline: none;
@@ -259,16 +284,14 @@
   .field-wrap input::placeholder { color: var(--muted); }
 
   .field-wrap input:focus, .field-wrap select:focus {
-    border-color: var(--teal-light);
-    box-shadow: 0 0 0 3px var(--teal-glow);
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px var(--navy-glow);
   }
 
-  .field-wrap select option { background: var(--navy-mid); }
+  .field-wrap select option { background: var(--navy-mid); color: var(--text); }
 
   /* =========== PROGRESS =========== */
-  .progress-wrap {
-    margin-bottom: 28px;
-  }
+  .progress-wrap { margin-bottom: 28px; }
 
   .progress-meta {
     display: flex;
@@ -277,22 +300,22 @@
     margin-bottom: 8px;
   }
 
-  .progress-label { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
-  .progress-count { font-size: 13px; color: var(--teal-light); font-weight: 500; }
+  .progress-label { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Montserrat', sans-serif; }
+  .progress-count { font-size: 13px; color: var(--teal); font-weight: 600; font-family: 'Montserrat', sans-serif; }
 
   .progress-track {
-    height: 3px;
-    background: rgba(255,255,255,0.06);
-    border-radius: 3px;
+    height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 4px;
     overflow: hidden;
   }
 
   .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--teal-dark), var(--teal-light));
-    border-radius: 3px;
+    background: linear-gradient(90deg, var(--teal-dark), var(--teal), var(--green));
+    border-radius: 4px;
     transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
-    box-shadow: 0 0 10px rgba(27,122,138,0.6);
+    box-shadow: 0 0 10px rgba(42,175,184,0.5);
   }
 
   /* Area dots */
@@ -313,70 +336,73 @@
     text-transform: uppercase;
     color: var(--muted);
     transition: color 0.3s;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
   }
 
-  .area-dot-item.active { color: var(--teal-light); }
-  .area-dot-item.done { color: var(--success); }
+  .area-dot-item.active { color: var(--teal); }
+  .area-dot-item.done { color: var(--green); }
 
   .area-pip {
-    width: 28px; height: 3px;
+    width: 32px; height: 3px;
     border-radius: 3px;
     background: rgba(255,255,255,0.08);
     transition: background 0.3s;
   }
 
-  .area-dot-item.active .area-pip { background: var(--teal-light); }
-  .area-dot-item.done .area-pip { background: var(--success); }
+  .area-dot-item.active .area-pip { background: var(--teal); }
+  .area-dot-item.done .area-pip { background: var(--green); }
 
   /* =========== QUESTION CARD =========== */
   .q-area-tag {
     font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--teal-light);
-    font-weight: 500;
+    color: var(--teal);
+    font-weight: 600;
     margin-bottom: 16px;
     display: flex;
     align-items: center;
     gap: 8px;
+    font-family: 'Montserrat', sans-serif;
   }
 
-  .q-area-tag::before { content: ''; width: 18px; height: 1px; background: var(--teal-light); }
+  .q-area-tag::before { content: ''; width: 18px; height: 2px; background: var(--teal); border-radius: 2px; }
 
   .q-card {
-    background: var(--card);
+    background: rgba(22,59,65,0.88);
     border: 1px solid var(--card-border);
     border-radius: 16px;
     padding: 32px 32px 28px;
     position: relative;
     overflow: hidden;
     margin-bottom: 16px;
+    backdrop-filter: blur(8px);
   }
 
   .q-card::before {
     content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, transparent, var(--teal), var(--yellow), transparent);
-    opacity: 0.7;
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--green), var(--teal));
   }
 
   .q-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 72px;
-    font-weight: 400;
-    color: rgba(27,122,138,0.1);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 80px;
+    font-weight: 800;
+    color: rgba(42,175,184,0.08);
     position: absolute;
-    top: 10px; right: 24px;
+    top: 8px; right: 20px;
     line-height: 1;
     user-select: none;
   }
 
   .q-text {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(19px, 3.2vw, 25px);
-    font-weight: 400;
-    line-height: 1.45;
-    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(18px, 3vw, 24px);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--cream);
     padding-right: 50px;
     margin-bottom: 28px;
   }
@@ -388,7 +414,7 @@
   }
 
   .opt-btn {
-    background: rgba(255,255,255,0.03);
+    background: rgba(255,255,255,0.04);
     border: 1px solid rgba(255,255,255,0.1);
     border-radius: 10px;
     padding: 18px 16px;
@@ -396,7 +422,7 @@
     transition: all 0.22s ease;
     text-align: left;
     color: var(--text);
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Open Sans', sans-serif;
     position: relative;
     overflow: hidden;
   }
@@ -404,7 +430,7 @@
   .opt-btn::after {
     content: '';
     position: absolute; inset: 0;
-    background: linear-gradient(135deg, rgba(27,122,138,0.1), transparent);
+    background: linear-gradient(135deg, rgba(42,175,184,0.1), transparent);
     opacity: 0;
     transition: opacity 0.22s;
   }
@@ -413,15 +439,28 @@
   .opt-btn:hover::after { opacity: 1; }
 
   .opt-btn.selected {
-    border-color: var(--teal-light);
-    background: rgba(27,122,138,0.12);
-    box-shadow: 0 0 0 1px var(--teal-light), 0 6px 20px rgba(27,122,138,0.2);
+    border-color: var(--teal);
+    background: rgba(42,175,184,0.14);
+    box-shadow: 0 0 0 1px var(--teal), 0 6px 20px rgba(42,175,184,0.2);
   }
 
   .opt-btn.selected::after { opacity: 1; }
 
+  /* Sim = destaque laranja, Não = destaque neutro */
+  #optSim.selected {
+    border-color: var(--green);
+    background: rgba(174,204,58,0.12);
+    box-shadow: 0 0 0 1px var(--green), 0 6px 20px rgba(174,204,58,0.2);
+  }
+
+  #optNao.selected {
+    border-color: var(--orange);
+    background: rgba(240,145,31,0.1);
+    box-shadow: 0 0 0 1px var(--orange), 0 6px 20px rgba(240,145,31,0.15);
+  }
+
   .opt-icon { font-size: 22px; display: block; margin-bottom: 8px; position: relative; }
-  .opt-label { font-size: 15px; font-weight: 600; display: block; margin-bottom: 3px; position: relative; }
+  .opt-label { font-size: 15px; font-weight: 700; display: block; margin-bottom: 3px; position: relative; font-family: 'Montserrat', sans-serif; }
   .opt-sub { font-size: 11px; color: var(--muted); position: relative; line-height: 1.4; }
 
   /* =========== NAV =========== */
@@ -435,17 +474,19 @@
   .btn-back {
     display: inline-flex; align-items: center; gap: 7px;
     background: transparent;
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.12);
     border-radius: 8px;
     padding: 12px 20px;
     color: var(--muted);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
+    letter-spacing: 0.04em;
   }
 
-  .btn-back:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+  .btn-back:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
 
   .btn-primary {
     display: inline-flex; align-items: center; gap: 8px;
@@ -454,27 +495,28 @@
     border-radius: 8px;
     padding: 14px 28px;
     color: #fff;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.22s ease;
     text-decoration: none;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(27,122,138,0.4); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(42,175,184,0.4); }
   .btn-primary:disabled { opacity: 0.4; cursor: default; transform: none; box-shadow: none; }
 
   .btn-primary svg, .btn-back svg { transition: transform 0.2s; flex-shrink: 0; }
   .btn-primary:hover svg { transform: translateX(3px); }
   .btn-back:hover svg { transform: translateX(-3px); }
 
-  .btn-yellow {
-    background: linear-gradient(135deg, var(--yellow-dark), var(--yellow));
-    color: var(--navy);
+  .btn-orange {
+    background: linear-gradient(135deg, var(--orange-dark), var(--orange));
+    color: #fff;
   }
-  .btn-yellow:hover { box-shadow: 0 10px 28px rgba(232,201,58,0.35); }
+  .btn-orange:hover { box-shadow: 0 10px 28px rgba(240,145,31,0.4); }
 
   /* =========== RESULT =========== */
   .result-hero {
@@ -487,37 +529,41 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 140px; height: 140px;
+    width: 148px; height: 148px;
     border-radius: 50%;
-    background: var(--card);
-    border: 3px solid var(--teal);
-    box-shadow: 0 0 32px rgba(27,122,138,0.4), inset 0 0 20px rgba(27,122,138,0.08);
-    margin-bottom: 20px;
+    background: rgba(22,59,65,0.9);
+    border: 4px solid var(--teal);
+    box-shadow: 0 0 40px rgba(42,175,184,0.4), inset 0 0 20px rgba(42,175,184,0.06);
+    margin-bottom: 24px;
     position: relative;
+    backdrop-filter: blur(8px);
   }
 
   .score-pct {
-    font-family: 'Playfair Display', serif;
-    font-size: 42px;
-    font-weight: 600;
-    color: var(--yellow);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--orange);
     line-height: 1;
   }
 
   .score-label {
     font-size: 10px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted);
     margin-top: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
   }
 
   .result-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(22px, 4vw, 32px);
-    font-weight: 400;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 800;
     margin-bottom: 12px;
-    line-height: 1.25;
+    line-height: 1.2;
+    color: var(--cream);
   }
 
   .result-desc {
@@ -540,9 +586,11 @@
   }
 
   .divider span {
-    font-size: 10px; letter-spacing: 0.16em;
+    font-size: 10px; letter-spacing: 0.18em;
     text-transform: uppercase; color: var(--muted);
     white-space: nowrap;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
   }
 
   .areas-grid {
@@ -553,49 +601,53 @@
   }
 
   .area-card {
-    background: var(--card);
+    background: rgba(22,59,65,0.88);
     border: 1px solid var(--card-border);
     border-radius: 10px;
     padding: 14px 16px;
     display: flex;
     align-items: center;
     gap: 12px;
+    backdrop-filter: blur(6px);
   }
 
   .area-status-dot {
-    width: 9px; height: 9px;
+    width: 10px; height: 10px;
     border-radius: 50%;
     flex-shrink: 0;
   }
 
-  .dot-ok { background: var(--success); box-shadow: 0 0 8px rgba(77,184,122,0.5); }
-  .dot-gap { background: var(--warning); box-shadow: 0 0 8px rgba(232,201,58,0.5); }
-  .dot-crit { background: var(--danger); box-shadow: 0 0 8px rgba(224,107,107,0.5); }
+  .dot-ok   { background: var(--green);  box-shadow: 0 0 8px rgba(174,204,58,0.6); }
+  .dot-gap  { background: var(--teal);   box-shadow: 0 0 8px rgba(42,175,184,0.6); }
+  .dot-crit { background: var(--orange); box-shadow: 0 0 8px rgba(240,145,31,0.6); }
 
-  .area-card-name { font-size: 13px; font-weight: 600; display: block; }
+  .area-card-name   { font-size: 13px; font-weight: 700; display: block; font-family: 'Montserrat', sans-serif; color: var(--cream); }
   .area-card-status { font-size: 11px; color: var(--muted); }
 
-  /* Post-result lead form */
+  /* Post-result form */
   .post-form {
-    background: var(--card);
+    background: rgba(22,59,65,0.9);
     border: 1px solid var(--card-border);
     border-radius: 16px;
     padding: 28px 28px 24px;
     margin-bottom: 24px;
     position: relative;
     overflow: hidden;
+    backdrop-filter: blur(8px);
   }
 
   .post-form::before {
     content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, var(--yellow-dark), var(--yellow));
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--orange-dark), var(--orange), var(--green));
   }
 
   .post-form-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 20px;
+    font-weight: 700;
     margin-bottom: 6px;
+    color: var(--cream);
   }
 
   .post-form-desc {
@@ -621,9 +673,11 @@
   }
 
   .success-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Montserrat', sans-serif;
     font-size: 28px;
+    font-weight: 800;
     margin-bottom: 12px;
+    color: var(--cream);
   }
 
   .success-desc {
@@ -635,54 +689,69 @@
     font-weight: 300;
   }
 
+  /* Slogan */
+  .slogan-line {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    text-align: center;
+    margin-top: 16px;
+    text-transform: uppercase;
+  }
+
   /* =========== TOAST =========== */
   .toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
-    background: var(--card);
+    background: var(--navy-mid);
     border: 1px solid var(--card-border);
     border-radius: 10px;
     padding: 12px 20px;
     font-size: 14px;
+    font-family: 'Open Sans', sans-serif;
     z-index: 999;
     transition: transform 0.35s cubic-bezier(0.34,1.2,0.64,1), opacity 0.35s;
     opacity: 0;
     white-space: nowrap;
     display: flex; align-items: center; gap: 8px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
   }
 
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-  .toast.error { border-color: var(--danger); }
-  .toast.success { border-color: var(--success); }
+  .toast.error   { border-color: var(--danger); }
+  .toast.success { border-color: var(--green); }
 
   /* =========== FOOTER =========== */
   .quiz-footer {
     text-align: center;
     margin-top: 48px;
     font-size: 11px;
-    color: rgba(238,244,246,0.18);
+    color: rgba(245,240,225,0.2);
     letter-spacing: 0.08em;
+    font-family: 'Montserrat', sans-serif;
   }
 
   /* =========== ANIMATIONS =========== */
   @keyframes fadeDown {
     from { opacity: 0; transform: translateY(-16px); }
-    to { opacity: 1; transform: translateY(0); }
+    to   { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
+    to   { opacity: 1; transform: translateY(0); }
   }
 
   /* =========== RESPONSIVE =========== */
   @media (max-width: 500px) {
     .features-grid { grid-template-columns: 1fr; }
-    .options-row { grid-template-columns: 1fr; }
-    .areas-grid { grid-template-columns: 1fr; }
-    .area-dots { flex-wrap: wrap; }
-    .q-card { padding: 24px 20px; }
-    .form-card { padding: 24px 20px; }
+    .options-row   { grid-template-columns: 1fr; }
+    .areas-grid    { grid-template-columns: 1fr; }
+    .area-dots     { flex-wrap: wrap; }
+    .q-card        { padding: 24px 20px; }
+    .form-card     { padding: 24px 20px; }
+    .logo-c, .logo-amp, .logo-m { font-size: 28px; padding: 8px 11px; }
   }
 </style>
 </head>
@@ -694,9 +763,10 @@
   <div class="logo-area">
     <div class="logo-badge">
       <div class="logo-c">C</div>
-      <div class="logo-am">&amp;M</div>
-      <div class="logo-upstay">UpStay</div>
+      <div class="logo-amp">&</div>
+      <div class="logo-m">M</div>
     </div>
+    <div class="logo-sub">Parques & Resorts</div>
   </div>
 
   <!-- HEADER -->
@@ -706,7 +776,7 @@
     <p class="subtitle">Responda 10 perguntas e descubra como uma parceria estratégica com a C&M pode transformar seus resultados.</p>
   </div>
 
-  <!-- ===== TELA 1: INTRO ===== -->
+  <!-- TELA 1: INTRO -->
   <div class="screen active" id="screen-intro">
     <div class="features-grid">
       <div class="feat">
@@ -723,15 +793,16 @@
       </div>
     </div>
     <div style="text-align:center;">
-      <button class="btn-primary btn-yellow" onclick="goTo('screen-prelead')">
+      <button class="btn-primary btn-orange" onclick="goTo('screen-prelead')">
         Iniciar Diagnóstico
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div style="margin-top:12px;font-size:11px;color:var(--muted);">Sem compromisso · 100% gratuito</div>
+      <div class="slogan-line" style="margin-top:14px;">Conectamos pessoas, destinos e resultados</div>
     </div>
   </div>
 
-  <!-- ===== TELA 2: PRÉ-LEAD (dados antes do quiz) ===== -->
+  <!-- TELA 2: PRÉ-LEAD -->
   <div class="screen" id="screen-prelead">
     <div class="form-card">
       <p class="form-title">Antes de começar…</p>
@@ -768,14 +839,14 @@
       <div style="text-align:center;">
         <button class="btn-primary" onclick="submitPreLead()">
           Continuar para o diagnóstico
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div style="margin-top:10px;font-size:11px;color:var(--muted);">Seus dados são protegidos · Sem spam</div>
       </div>
     </div>
   </div>
 
-  <!-- ===== TELA 3: PERGUNTAS ===== -->
+  <!-- TELA 3: PERGUNTAS -->
   <div class="screen" id="screen-quiz">
     <div class="progress-wrap">
       <div class="progress-meta">
@@ -788,7 +859,6 @@
     </div>
 
     <div class="area-dots" id="areaDots"></div>
-
     <div class="q-area-tag" id="qAreaTag">Gestão</div>
 
     <div class="q-card">
@@ -810,17 +880,17 @@
 
     <div class="nav-row">
       <button class="btn-back" id="btnBack" onclick="prevQ()">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 12l-4-4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 12l-4-4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Voltar
       </button>
       <button class="btn-primary" id="btnNext" onclick="nextQ()" disabled>
         <span id="btnNextLabel">Próxima</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
   </div>
 
-  <!-- ===== TELA 4: RESULTADO + PÓS-LEAD ===== -->
+  <!-- TELA 4: RESULTADO -->
   <div class="screen" id="screen-result">
     <div class="result-hero">
       <div class="score-ring">
@@ -828,7 +898,7 @@
         <div class="score-label">Maturidade</div>
       </div>
       <h2 class="result-title" id="resultTitle">Alto Potencial de Parceria</h2>
-      <p class="result-desc" id="resultDesc">Seu hotel tem uma base sólida. Uma parceria com a C&M pode acelerar seus resultados significativamente.</p>
+      <p class="result-desc" id="resultDesc">Seu hotel tem uma base sólida. Uma parceria com a C&M pode acelerar seus resultados.</p>
     </div>
 
     <div class="divider"><span>Diagnóstico por Área</span></div>
@@ -860,54 +930,50 @@
         </div>
       </div>
       <div style="text-align:center;">
-        <button class="btn-primary btn-yellow" onclick="submitFinal()">
+        <button class="btn-primary btn-orange" onclick="submitFinal()">
           Quero falar com um Executivo
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
     </div>
 
     <div style="text-align:center;">
       <button class="btn-back" onclick="restart()" style="margin:0 auto;">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 8a6 6 0 1 0 1.2-3.6M2 4v4h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 8a6 6 0 1 0 1.2-3.6M2 4v4h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Refazer diagnóstico
       </button>
     </div>
   </div>
 
-  <!-- ===== TELA 5: SUCESSO FINAL ===== -->
+  <!-- TELA 5: SUCESSO -->
   <div class="screen" id="screen-success">
     <div class="success-screen">
       <span class="success-icon">🎉</span>
       <h2 class="success-title">Diagnóstico enviado!</h2>
       <p class="success-desc">Em breve um dos nossos executivos entrará em contato com você pelo WhatsApp para apresentar as melhores oportunidades de parceria para o seu empreendimento.</p>
-      <a id="waLink" href="#" target="_blank" class="btn-primary btn-yellow" style="display:inline-flex;margin-bottom:14px;">
+      <a id="waLink" href="#" target="_blank" class="btn-primary btn-orange" style="display:inline-flex;margin-bottom:14px;">
         💬 Falar agora pelo WhatsApp
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <br>
+      <div class="slogan-line" style="margin-bottom:20px;">Conectamos pessoas, destinos e resultados</div>
       <button class="btn-back" onclick="restart()" style="margin:0 auto;">Novo diagnóstico</button>
     </div>
   </div>
 
-  <div class="quiz-footer">© 2025 C&M Parques e Resorts · UpStay · Todos os direitos reservados</div>
+  <div class="quiz-footer">© 2025 C&M Parques & Resorts · Todos os direitos reservados</div>
 </div>
 
-<!-- Toast -->
 <div class="toast" id="toast"></div>
 
 <script>
-/* =============================================
-   ⚙️  CONFIGURAÇÃO — PREENCHA AQUI
-   ============================================= */
 const CONFIG = {
-  SUPABASE_URL:    'COLE_AQUI_A_URL_DO_SUPABASE',       // ex: https://xxxxxx.supabase.co
-  SUPABASE_KEY:    'COLE_AQUI_A_ANON_KEY_DO_SUPABASE',  // chave pública (anon)
-  TABELA_LEADS:    'quiz_leads',                          // nome da tabela no Supabase
-  WHATSAPP_NUMBER: '5500000000000',                       // número do executivo com DDI+DDD
-  CRM_WEBHOOK_URL: '',  // URL do webhook do CRM (preencher quando disponível)
+  SUPABASE_URL:    'COLE_AQUI_A_URL_DO_SUPABASE',
+  SUPABASE_KEY:    'COLE_AQUI_A_ANON_KEY_DO_SUPABASE',
+  TABELA_LEADS:    'quiz_leads',
+  WHATSAPP_NUMBER: '5500000000000',
+  CRM_WEBHOOK_URL: '',
 };
-/* ============================================= */
 
 const QUESTIONS = [
   { area: "Gestão",      text: "Seu hotel possui um planejamento estratégico anual com metas definidas?" },
@@ -933,17 +999,12 @@ let state = {
   leadId: null,
 };
 
-/* ---- NAVIGATION ---- */
 function goTo(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ---- INTRO ---- */
-// started on button click
-
-/* ---- PRÉ-LEAD ---- */
 function submitPreLead() {
   const nome     = document.getElementById('pre_nome').value.trim();
   const email    = document.getElementById('pre_email').value.trim();
@@ -954,7 +1015,11 @@ function submitPreLead() {
   if (!nome || !email || !telefone || !hotel || !uhs) {
     showToast('⚠️ Preencha todos os campos para continuar.', 'error'); return;
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!/
+^
+[^\s@]+@[^\s@]+\.[^\s@]+
+$
+/.test(email)) {
     showToast('⚠️ E-mail inválido.', 'error'); return;
   }
 
@@ -964,7 +1029,6 @@ function submitPreLead() {
   renderQuestion();
 }
 
-/* ---- QUIZ ---- */
 function renderQuestion() {
   const q = QUESTIONS[state.current];
   document.getElementById('qAreaTag').textContent = AREA_ICONS[q.area] + ' ' + q.area;
@@ -1017,7 +1081,6 @@ function prevQ() {
   if (state.current > 0) { state.current--; renderQuestion(); }
 }
 
-/* ---- RESULT ---- */
 function showResult() {
   const simCount = state.answers.filter(a => a === 'sim').length;
   const pct = Math.round((simCount / QUESTIONS.length) * 100);
@@ -1027,30 +1090,29 @@ function showResult() {
 
   let title, desc;
   if (pct >= 80) {
-    title = 'Empreendimento de <em style="color:var(--yellow)">Alta Maturidade</em>';
+    title = 'Empreendimento de <em style="color:var(--orange)">Alta Maturidade</em>';
     desc = 'Seu hotel está muito bem estruturado. Uma parceria com a C&M pode elevar sua performance e ampliar seus canais de distribuição.';
   } else if (pct >= 50) {
-    title = '<em style="color:var(--yellow)">Alto Potencial</em> de Parceria';
+    title = '<em style="color:var(--orange)">Alto Potencial</em> de Parceria';
     desc = 'Base sólida com oportunidades claras de crescimento. Nossos executivos podem mostrar como maximizar seus resultados rapidamente.';
   } else if (pct >= 30) {
-    title = 'Empreendimento em <em style="color:var(--yellow)">Fase de Crescimento</em>';
+    title = 'Empreendimento em <em style="color:var(--orange)">Fase de Crescimento</em>';
     desc = 'Identificamos oportunidades importantes para fortalecer sua operação. A C&M tem soluções para acelerar seu desenvolvimento.';
   } else {
-    title = '<em style="color:var(--yellow)">Grande Oportunidade</em> de Transformação';
+    title = '<em style="color:var(--orange)">Grande Oportunidade</em> de Transformação';
     desc = 'Diversas áreas estratégicas para desenvolver. Nossos especialistas criarão um plano completo e personalizado para seu negócio.';
   }
 
   document.getElementById('resultTitle').innerHTML = title;
   document.getElementById('resultDesc').textContent = desc;
 
-  // Area cards
   const grid = document.getElementById('areasGrid');
   grid.innerHTML = AREAS.map((area, i) => {
     const a1 = state.answers[i * 2], a2 = state.answers[i * 2 + 1];
     const score = [a1,a2].filter(a=>a==='sim').length;
     let status, dotCls;
-    if (score === 2)      { status = 'Consolidado';             dotCls = 'dot-ok'; }
-    else if (score === 1) { status = 'Em desenvolvimento';      dotCls = 'dot-gap'; }
+    if (score === 2)      { status = 'Consolidado';              dotCls = 'dot-ok'; }
+    else if (score === 1) { status = 'Em desenvolvimento';       dotCls = 'dot-gap'; }
     else                  { status = 'Oportunidade de melhoria'; dotCls = 'dot-crit'; }
     return `<div class="area-card">
       <div class="area-status-dot ${dotCls}"></div>
@@ -1062,7 +1124,6 @@ function showResult() {
   saveToSupabase({ etapa: 'resultado', score: pct, respostas: JSON.stringify(state.answers) });
 }
 
-/* ---- PÓS-LEAD ---- */
 function submitFinal() {
   const cargo   = document.getElementById('post_cargo').value;
   const horario = document.getElementById('post_horario').value;
@@ -1073,7 +1134,7 @@ function submitFinal() {
 
   const msg = encodeURIComponent(
     `Olá! Sou ${state.preLead.nome}, ${cargo} do ${state.preLead.hotel}.\n` +
-    `Fiz o diagnóstico C&M UpStay e obtive ${state.score}% de maturidade.\n` +
+    `Fiz o diagnóstico C&M Parques & Resorts e obtive ${state.score}% de maturidade.\n` +
     `Gostaria de conversar sobre parceria! Meu melhor horário é ${horario}.`
   );
 
@@ -1081,13 +1142,11 @@ function submitFinal() {
 
   saveToSupabase({ etapa: 'pos_lead', cargo, horario_contato: horario });
 
-  // Dispara CRM webhook se configurado
   if (CONFIG.CRM_WEBHOOK_URL) sendToCRM({ ...state.preLead, cargo, horario, score: state.score, respostas: state.answers });
 
   goTo('screen-success');
 }
 
-/* ---- SUPABASE ---- */
 async function saveToSupabase(data) {
   if (!CONFIG.SUPABASE_URL || CONFIG.SUPABASE_URL.includes('COLE_AQUI')) {
     console.warn('[C&M Quiz] Supabase não configurado. Dados:', data);
@@ -1114,7 +1173,6 @@ async function saveToSupabase(data) {
   } catch(e) { console.error('[C&M Quiz] Supabase exception:', e); }
 }
 
-/* ---- CRM WEBHOOK ---- */
 async function sendToCRM(data) {
   try {
     await fetch(CONFIG.CRM_WEBHOOK_URL, {
@@ -1125,7 +1183,6 @@ async function sendToCRM(data) {
   } catch(e) { console.error('[C&M Quiz] CRM webhook error:', e); }
 }
 
-/* ---- UTILS ---- */
 function showToast(msg, type = '') {
   const t = document.getElementById('toast');
   t.textContent = msg;
